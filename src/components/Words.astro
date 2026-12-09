@@ -1,0 +1,7 @@
+---
+// Splits a sentence into individually-revealed words (staggered rise, like the reference).
+interface Props { text: string; start?: number; step?: number }
+const { text, start = 0, step = 50 } = Astro.props
+const words = text.split(" ")
+---
+{words.map((w, i) => <span class="rw inline-block" style={`--d:${start + i * step}ms`}>{w}&nbsp;</span>)}

@@ -1,0 +1,9 @@
+---
+// Fixed layers behind the page. #pixiHost receives a <canvas> only when a Pixi theme is active.
+---
+<div id="pixiHost" aria-hidden="true"></div>
+<div id="blobBg" class="fixed top-0 left-0 -z-30 h-screen w-screen opacity-0 motion-reduce:hidden" style="visibility:hidden" aria-hidden="true">
+  <div class="blob" style="animation-duration:5s"></div>
+  <div class="blob" style="animation-duration:10s"></div>
+</div>
+<div id="bgOverlay" class="fixed -z-10 h-screen w-screen bg-bg opacity-0 pointer-events-none" aria-hidden="true"></div>

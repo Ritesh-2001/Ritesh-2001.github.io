@@ -1,0 +1,10 @@
+---
+const links = [
+  ["Home", "#"], ["About", "#about"], ["Experience", "#experience"], ["Projects", "#projects"], ["Contact", "#contact"],
+]
+---
+<nav id="navbar" class="fixed z-40 w-full bg-bg p-5 sm:p-6 sm:pl-9" aria-label="Primary">
+  <div class="flex flex-row justify-center gap-x-4 text-sm font-medium sm:justify-start sm:gap-x-7 sm:text-base">
+    {links.map(([label, href], i) => <a class="nav-link" style={`--i:${i}`} href={href}>{label}</a>)}
+  </div>
+</nav>

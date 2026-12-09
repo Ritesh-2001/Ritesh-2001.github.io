@@ -1,0 +1,46 @@
+---
+import BrandIcon from "./BrandIcon.astro"
+import { FileText } from "@lucide/astro"
+import { site } from "../data/site"
+const links = [
+  { href: site.github, label: "GitHub", icon: "github" as const },
+  { href: site.linkedin, label: "LinkedIn", icon: "linkedin" as const },
+]
+const D = "M16 12h20c9 0 15 5 15 12 0 5-3 9-8 11l9 17H38l-8-15h-6v15H16zM24 20v10h11c4 0 6-2 6-5s-2-5-6-5z"
+---
+<section id="intro" class="flex h-svh min-h-[28rem] w-full items-center justify-center">
+  <div id="hero" class="relative flex w-fit flex-row items-center justify-center px-4 sm:px-8">
+    <!-- original "R" monogram, drawn as three offset layers -->
+    <svg id="logo" class="w-[60px] overflow-visible py-4 sm:w-[115px] lg:w-[140px] rotate-3" viewBox="0 0 64 70" fill="none" aria-hidden="true">
+      <path id="logoBottom" class="layer" d={D} fill="#213941" fill-rule="evenodd" style="translate:5px 5px" />
+      <path id="logoMiddle" class="layer" d={D} fill="#396572" fill-rule="evenodd" style="translate:2px 3px" />
+      <path id="logoTop" class="layer" d={D} fill="#00C2FF" fill-rule="evenodd" style="translate:-2px -3px" />
+      <path id="logoStroke" d={D} pathLength="1" stroke="#00C2FF" stroke-width="0.6" fill="none" style="translate:-2px -3px" />
+    </svg>
+    <div id="heroSep" class="mx-4 origin-center self-stretch rounded border-l-4 border-white sm:mx-8 lg:mx-12"></div>
+    <div class="py-4 sm:px-2">
+      <div id="heroText">
+        <h1 id="heroTitle" class="text-xl font-semibold whitespace-nowrap sm:text-5xl lg:text-6xl">{site.name}</h1>
+        <div class="mt-5">
+          <div id="heroDesc">
+            <p class="pl-1 text-sm font-medium sm:text-base lg:text-lg">
+              Software Engineer <br class="sm:hidden" />@ Visa
+            </p>
+            <div class="mt-5 flex flex-row space-x-4 pl-0.5 text-3xl lg:text-4xl">
+              {links.map((l) => (
+                <a class="hero-link relative block" href={l.href} target="_blank" rel="noreferrer noopener" aria-label={l.label}>
+                  <BrandIcon name={l.icon} />
+                  <span class="tip" aria-hidden="true">{l.label}</span>
+                </a>
+              ))}
+              <a class="hero-link relative block" href={site.resume} target="_blank" rel="noreferrer noopener" aria-label="Resume">
+                <FileText size="1em" stroke-width={1.75} />
+                <span class="tip" aria-hidden="true">Resume</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

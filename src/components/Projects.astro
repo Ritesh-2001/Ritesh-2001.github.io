@@ -1,0 +1,13 @@
+---
+import SectionHeading from "./SectionHeading.astro"
+import Words from "./Words.astro"
+import ProjectCard from "./ProjectCard.astro"
+import { projects } from "../data/projects"
+---
+<section id="projects" class="my-24 scroll-mt-24 px-10 sm:px-20 lg:my-36 xl:scroll-mt-36 2xl:px-32">
+  <SectionHeading title="Projects" icon="👨‍💻" iconClass="icon-bop" />
+  <h3 class="text-sm sm:text-base xl:text-xl"><Words text="A collection of my work, big and small" start={250} /></h3>
+  <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 xl:mt-10">
+    {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+  </div>
+</section>

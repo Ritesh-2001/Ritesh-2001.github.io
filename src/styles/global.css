@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "@fontsource-variable/roboto-mono";
+
+@theme {
+  --font-mono: "Roboto Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-bg: #0d0f20;
+  --color-accent: #00c2ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  /* no background here: html's propagates to the canvas so -z layers stay visible */
+  color: #fff;
+  font-family: var(--font-mono);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes fade-in-down {
+  from { opacity: 0; translate: 0 -100%; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes fade-in-left {
+  from { opacity: 0; translate: 100% 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes rise {
+  0% { opacity: 0; translate: 0 50%; }
+  50% { opacity: 1; }
+  100% { opacity: 1; translate: 0 0; }
+}
+@keyframes wave {
+  0%, 50%, 100% { rotate: 0deg; }
+  25%, 75% { rotate: 10deg; }
+}
+@keyframes bop {
+  0% { transform-origin: 15% bottom; transform: rotate(0); }
+  25% { transform-origin: 15% bottom; transform: rotate(-10deg); }
+  50% { transform-origin: 15% bottom; transform: rotate(0); }
+  51% { transform-origin: 85% bottom; }
+  75% { transform-origin: 85% bottom; transform: rotate(10deg); }
+  100% { transform-origin: 85% bottom; transform: rotate(0); }
+}
+@keyframes swoosh {
+  0% { transform: none; opacity: 1; }
+  40% { transform: skew(10deg) translateX(100%); opacity: 0; }
+  41% { transform: skew(10deg) translateX(-100%); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes spin-slow {
+  0% { transform: scale3d(1, 1, 1); rotate: 0deg; }
+  50% { transform: scale3d(1.4, 1, 1); }
+  100% { transform: scale3d(1, 1, 1); rotate: 360deg; }
+}
+
+/* ---------- navbar ---------- */
+.nav-link {
+  display: inline-block;
+  transition: transform 150ms;
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+  transform: scale(1.25);
+}
+.anim .nav-link {
+  opacity: 0;
+  animation: fade-in-down 500ms ease forwards;
+  animation-delay: calc(1.5s + var(--i) * 0.1s);
+}
+
+/* ---------- scroll reveal (only hidden when JS runs and motion is allowed) ---------- */
+.anim .rw {
+  opacity: 0;
+}
+.anim .rw.in {
+  animation: rise 300ms cubic-bezier(0.86, 0, 0.07, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.anim .rblock {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 500ms ease, translate 500ms ease;
+  transition-delay: var(--d, 0ms);
+}
+.anim .rblock.in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* heading icons */
+.icon-wave { transform-origin: bottom right; animation: wave 500ms linear 1 both; animation-play-state: paused; }
+.in .icon-wave, .icon-wave.in { animation-play-state: running; }
+.group:hover .icon-wave { animation: wave 1s linear infinite; }
+.icon-bop { animation: bop 1s ease-in-out 1 both; animation-play-state: paused; }
+.in .icon-bop, .icon-bop.in { animation-play-state: running; }
+.group:hover .icon-bop { animation: bop 1s ease-in-out infinite; }
+.group:hover .icon-swoosh { animation: swoosh 400ms ease-in; }
+@media (prefers-reduced-motion: reduce) {
+  .icon-wave, .icon-bop, .group:hover .icon-wave, .group:hover .icon-bop, .group:hover .icon-swoosh { animation: none; }
+}
+
+/* ---------- animated underline link ---------- */
+.link-u {
+  position: relative;
+  font-weight: 600;
+  color: var(--color-accent);
+  transition: opacity 150ms;
+}
+.link-u::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  border-radius: 4px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms cubic-bezier(0.86, 0, 0.07, 1);
+}
+.link-u:hover,
+.link-u:focus-visible {
+  opacity: 0.6;
+}
+.link-u:hover::after,
+.link-u:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- hero ---------- */
+#logo .layer { transition: translate 200ms; }
+#logo:hover { cursor: pointer; }
+#logo:hover #logoTop { translate: -4px -5px; }
+#logo:hover #logoBottom { translate: 8px 8px; }
+.anim #logo { visibility: hidden; position: relative; left: 50%; translate: -50% 0; }
+.anim #heroSep { transform: scaleY(0); }
+.anim #heroText, .anim #heroDesc { opacity: 0; }
+
+.hero-link svg { transition: transform 150ms, opacity 150ms; }
+.hero-link:hover svg, .hero-link:focus-visible svg { transform: scale(1.25); opacity: 0.7; }
+.tip {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 0.75rem;
+  width: 6rem;
+  translate: -50% 0;
+  border-radius: 0.25rem;
+  background: rgb(51 65 85 / 0.9);
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.hero-link:hover .tip, .hero-link:focus-visible .tip { opacity: 1; }
+
+/* ---------- blob theme (CSS, like the reference) ---------- */
+.blob {
+  position: fixed;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1;
+  height: 60vh;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #00c2ff, #213941);
+  filter: blur(120px);
+  animation: spin-slow 15s linear infinite;
+  will-change: translate;
+}
+@media (min-width: 768px) { .blob { filter: blur(200px); } }
+
+/* ---------- experience ---------- */
+details.exp > summary { list-style: none; cursor: pointer; }
+details.exp > summary::-webkit-details-marker { display: none; }
+details.exp[open] .chev { rotate: 90deg; }
+.chev { transition: rotate 200ms; }
+
+/* focus */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }

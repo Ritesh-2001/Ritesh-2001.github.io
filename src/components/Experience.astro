@@ -1,0 +1,13 @@
+---
+import SectionHeading from "./SectionHeading.astro"
+import Words from "./Words.astro"
+import ExperienceItem from "./ExperienceItem.astro"
+import { experience } from "../data/experience"
+---
+<section id="experience" class="my-24 scroll-mt-24 px-10 sm:px-20 lg:my-36 xl:scroll-mt-36 2xl:px-32">
+  <SectionHeading title="Experience" icon="💼" iconClass="icon-bop" />
+  <h3 class="mb-8 text-sm sm:text-base xl:mb-12 xl:text-xl"><Words text="Where I've worked, most recent first" start={250} /></h3>
+  <div class="max-w-4xl">
+    {experience.map((item, i) => <ExperienceItem item={item} index={i} />)}
+  </div>
+</section>

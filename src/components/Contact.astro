@@ -1,0 +1,24 @@
+---
+import SectionHeading from "./SectionHeading.astro"
+import Words from "./Words.astro"
+import BrandIcon from "./BrandIcon.astro"
+import { Mail } from "@lucide/astro"
+import { site } from "../data/site"
+const p = "my-2 text-sm sm:my-4 sm:text-base xl:my-8 xl:text-xl"
+---
+<section id="contact" class="my-24 scroll-mt-24 px-10 pb-16 sm:px-20 lg:my-36 xl:scroll-mt-36 2xl:px-32">
+  <SectionHeading title="Contact" icon="📨" iconClass="icon-swoosh" />
+  <p class={p}><Words text="Got a question, an idea, or just want to say hi?" start={250} /></p>
+  <p class={p}>
+    <Words text="Reach me at" start={750} />
+    <span class="rw inline-block" style="--d:900ms"><a class="link-u" href={`mailto:${site.email}`}>{site.email}</a>.</span>
+  </p>
+  <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm sm:text-base xl:text-xl">
+    <li class="rw" style="--d:1000ms"><a class="link-u inline-flex items-center gap-2" href={`mailto:${site.email}`}><Mail size={20} aria-hidden="true" />Email</a></li>
+    <li class="rw" style="--d:1100ms"><a class="link-u inline-flex items-center gap-2" href={site.linkedin} target="_blank" rel="noreferrer noopener"><BrandIcon name="linkedin" />LinkedIn</a></li>
+    <li class="rw" style="--d:1200ms"><a class="link-u inline-flex items-center gap-2" href={site.github} target="_blank" rel="noreferrer noopener"><BrandIcon name="github" />GitHub</a></li>
+  </ul>
+  {site.contactForm && (
+    <p class={p + " mt-6"}><span class="rw inline-block" style="--d:1300ms">Prefer a form? <a class="link-u" href={site.contactForm} target="_blank" rel="noreferrer noopener">Send a message</a>!</span></p>
+  )}
+</section>
