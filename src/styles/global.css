@@ -1,11 +1,14 @@
 @import "tailwindcss";
-@import "@fontsource-variable/roboto-mono";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/ibm-plex-mono/700.css";
 
 @theme {
-  --font-mono: "Roboto Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --color-bg: #0d0f20;
-  --color-accent: #00c2ff;
+  --color-bg: #14171c;
+  --color-accent: #7ba7cf;
 }
 
 html {
@@ -139,13 +142,13 @@ body {
 /* ---------- hero ---------- */
 #logo { transition: rotate 250ms ease; }
 #logo .layer { transition: translate 250ms cubic-bezier(0.34, 1.56, 0.64, 1); }
-#logoBottom { translate: 5px 5px; }
-#logoMiddle { translate: 2px 3px; }
-#logoTop, #logoStroke { translate: -2px -3px; }
-#logo:hover { cursor: pointer; rotate: 6deg; }
-#logo:hover #logoBottom { translate: 11px 11px; }
-#logo:hover #logoMiddle { translate: 5px 6px; }
-#logo:hover #logoTop, #logo:hover #logoStroke { translate: -6px -7px; }
+#logoBottom { translate: -5px 5px; }
+#logoMiddle { translate: -2px 3px; }
+#logoTop, #logoStroke { translate: 2px -3px; }
+#logo:hover { cursor: pointer; rotate: -6deg; }
+#logo:hover #logoBottom { translate: -11px 11px; }
+#logo:hover #logoMiddle { translate: -5px 6px; }
+#logo:hover #logoTop, #logo:hover #logoStroke { translate: 6px -7px; }
 /* before the intro finishes, layers start stacked */
 .anim:not(.hero-done) #logo .layer, .anim:not(.hero-done) #logoStroke { translate: 0 0; }
 .anim #logo { visibility: hidden; position: relative; left: 50%; translate: -50% 0; }
@@ -181,18 +184,13 @@ body {
   aspect-ratio: 1;
   height: 60vh;
   border-radius: 9999px;
-  background: linear-gradient(to right, #00c2ff, #213941);
+  background: linear-gradient(to right, #6f9cc6, #2a3441);
   filter: blur(120px);
   animation: spin-slow 15s linear infinite;
   will-change: translate;
 }
 @media (min-width: 768px) { .blob { filter: blur(200px); } }
 
-/* ---------- experience ---------- */
-details.exp > summary { list-style: none; cursor: pointer; }
-details.exp > summary::-webkit-details-marker { display: none; }
-details.exp[open] .chev { rotate: 90deg; }
-.chev { transition: rotate 200ms; }
 
 /* focus */
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }

@@ -39,11 +39,11 @@ export async function playHeroIntro() {
   const to = (el: Element, x: number, y: number, extra: Record<string, number> = {}) =>
     animate(el, { translate: `${x}px ${y}px`, ...extra }, { duration: 0.25, ease })
   await fin(
-    animate(logo, { rotate: "3deg" }, { duration: 0.25, ease }),
-    to(top, -2, -3),
-    to(stroke, -2, -3),
-    to(mid, 2, 3, { fillOpacity: 1 }),
-    to(bottom, 5, 5, { fillOpacity: 1 }),
+    animate(logo, { rotate: "-3deg" }, { duration: 0.25, ease }),
+    to(top, 2, -3),
+    to(stroke, 2, -3),
+    to(mid, -2, 3, { fillOpacity: 1 }),
+    to(bottom, -5, 5, { fillOpacity: 1 }),
   )
 
   // 3: logo moves left, text slides in

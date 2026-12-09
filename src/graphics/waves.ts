@@ -26,12 +26,12 @@ export class WavesScene extends PixiScene {
     this.minWavesHeight = this.height * (this.width < 500 ? 0.2 : 0.5)
     this.maxWavesHeight = this.height * (this.width < 500 ? 0.4 : 0.9)
     this.waves = [
-      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#263357"),
-      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#263357"),
-      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#374F7A"),
-      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#476D9E"),
-      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#5386BB"),
-      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#5386BB"),
+      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#262c35"),
+      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#262c35"),
+      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#32404f"),
+      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#445d78"),
+      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#5a7fa3"),
+      new WaveShape(this, randomIntFromRange(this.minWavesHeight, this.maxWavesHeight), "#5a7fa3"),
     ]
   }
 
