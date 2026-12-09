@@ -37,7 +37,7 @@ export async function playHeroIntro() {
 
   // 2: layers fan out
   const to = (el: Element, x: number, y: number, extra: Record<string, number> = {}) =>
-    animate(el, { transform: `translate(${x}px, ${y}px)`, ...extra }, { duration: 0.25, ease })
+    animate(el, { translate: `${x}px ${y}px`, ...extra }, { duration: 0.25, ease })
   await fin(
     animate(logo, { rotate: "3deg" }, { duration: 0.25, ease }),
     to(top, -2, -3),
@@ -63,7 +63,10 @@ export async function playHeroIntro() {
     animate(desc, { opacity: [0, 1], transform: ["translateY(-50%)", "translateY(0)"] }, { duration: 0.3, ease, delay: 0.1 }),
   )
   desc.parentElement!.style.overflowY = ""
+  // hand control back to CSS so :hover rules can take over (inline styles would win otherwise)
   document.documentElement.classList.add("hero-done")
+  ;[top, mid, bottom, stroke].forEach((el) => (el.style.translate = ""))
+  logo.style.rotate = ""
 }
 
 /** Dim the fixed background as the hero scrolls away, so content stays readable. */

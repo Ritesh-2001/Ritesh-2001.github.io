@@ -4,5 +4,5 @@ const { title, icon, iconClass = "", class: cls = "" } = Astro.props
 ---
 <h2 class:list={["group mb-4 w-fit text-4xl font-medium sm:mb-6 sm:text-5xl xl:mb-10 xl:text-7xl", cls]}>
   <span class="rw inline-block">{title}</span>
-  {icon && <span class:list={["rw inline-block ml-1", iconClass]} style="--d:250ms" aria-hidden="true">{icon}</span>}
+  {icon && <span class="rw inline-block ml-1" style="--d:250ms" aria-hidden="true"><span class:list={["inline-block", iconClass]}>{icon}</span></span>}
 </h2>

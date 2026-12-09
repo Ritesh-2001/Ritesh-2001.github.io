@@ -137,10 +137,17 @@ body {
 }
 
 /* ---------- hero ---------- */
-#logo .layer { transition: translate 200ms; }
-#logo:hover { cursor: pointer; }
-#logo:hover #logoTop { translate: -4px -5px; }
-#logo:hover #logoBottom { translate: 8px 8px; }
+#logo { transition: rotate 250ms ease; }
+#logo .layer { transition: translate 250ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+#logoBottom { translate: 5px 5px; }
+#logoMiddle { translate: 2px 3px; }
+#logoTop, #logoStroke { translate: -2px -3px; }
+#logo:hover { cursor: pointer; rotate: 6deg; }
+#logo:hover #logoBottom { translate: 11px 11px; }
+#logo:hover #logoMiddle { translate: 5px 6px; }
+#logo:hover #logoTop, #logo:hover #logoStroke { translate: -6px -7px; }
+/* before the intro finishes, layers start stacked */
+.anim:not(.hero-done) #logo .layer, .anim:not(.hero-done) #logoStroke { translate: 0 0; }
 .anim #logo { visibility: hidden; position: relative; left: 50%; translate: -50% 0; }
 .anim #heroSep { transform: scaleY(0); }
 .anim #heroText, .anim #heroDesc { opacity: 0; }
