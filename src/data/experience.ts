@@ -20,20 +20,20 @@ export const experience: Experience[] = [
     url: "https://www.visa.com",
   },
   {
-    company: "Ericsson GAIA",
-    logo: "/logos/ericsson.svg",
-    role: "Data Science Research Intern",
-    period: "20XX – 20XX",
-    summary: "Data science and machine learning research with Ericsson's Global AI Accelerator.",
-    url: "https://www.ericsson.com",
-  },
-  {
     company: "Standard Chartered",
     logo: "/logos/standard-chartered.png",
     role: "Software Engineer",
     period: "20XX – 20XX",
     summary: "Software engineering on banking technology systems.",
     url: "https://www.sc.com",
+  },
+  {
+    company: "Ericsson GAIA",
+    logo: "/logos/ericsson.svg",
+    role: "Data Science Research Intern",
+    period: "20XX – 20XX",
+    summary: "Data science and machine learning research with Ericsson's Global AI Accelerator.",
+    url: "https://www.ericsson.com",
   },
   {
     company: "Standard Chartered",
