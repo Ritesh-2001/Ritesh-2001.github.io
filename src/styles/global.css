@@ -40,24 +40,7 @@ body {
   50% { opacity: 1; }
   100% { opacity: 1; translate: 0 0; }
 }
-@keyframes wave {
-  0%, 50%, 100% { rotate: 0deg; }
-  25%, 75% { rotate: 10deg; }
-}
-@keyframes bop {
-  0% { transform-origin: 15% bottom; transform: rotate(0); }
-  25% { transform-origin: 15% bottom; transform: rotate(-10deg); }
-  50% { transform-origin: 15% bottom; transform: rotate(0); }
-  51% { transform-origin: 85% bottom; }
-  75% { transform-origin: 85% bottom; transform: rotate(10deg); }
-  100% { transform-origin: 85% bottom; transform: rotate(0); }
-}
-@keyframes swoosh {
-  0% { transform: none; opacity: 1; }
-  40% { transform: skew(10deg) translateX(100%); opacity: 0; }
-  41% { transform: skew(10deg) translateX(-100%); opacity: 0; }
-  100% { transform: none; opacity: 1; }
-}
+
 @keyframes spin-slow {
   0% { transform: scale3d(1, 1, 1); rotate: 0deg; }
   50% { transform: scale3d(1.4, 1, 1); }
@@ -66,8 +49,25 @@ body {
 
 /* ---------- navbar ---------- */
 .nav-link {
+  position: relative;
   display: inline-block;
+  padding-bottom: 4px;
   transition: transform 150ms;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 4px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transition: transform 400ms cubic-bezier(0.86, 0, 0.07, 1);
+}
+.nav-link.is-active::after {
+  transform: scaleX(1);
 }
 .nav-link:hover,
 .nav-link:focus-visible {
@@ -98,16 +98,23 @@ body {
   translate: 0 0;
 }
 
-/* heading icons */
-.icon-wave { transform-origin: bottom right; animation: wave 500ms linear 1 both; animation-play-state: paused; }
-.in .icon-wave, .icon-wave.in { animation-play-state: running; }
-.group:hover .icon-wave { animation: wave 1s linear infinite; }
-.icon-bop { animation: bop 1s ease-in-out 1 both; animation-play-state: paused; }
-.in .icon-bop, .icon-bop.in { animation-play-state: running; }
-.group:hover .icon-bop { animation: bop 1s ease-in-out infinite; }
-.group:hover .icon-swoosh { animation: swoosh 400ms ease-in; }
-@media (prefers-reduced-motion: reduce) {
-  .icon-wave, .icon-bop, .group:hover .icon-wave, .group:hover .icon-bop, .group:hover .icon-swoosh { animation: none; }
+/* ---------- line-mask heading reveal ---------- */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mask-inner {
+  display: inline-block;
+}
+.anim .mask-inner {
+  transform: translateY(110%);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.anim .mask.in .mask-inner {
+  transform: none;
 }
 
 /* ---------- animated underline link ---------- */
@@ -191,6 +198,26 @@ body {
 }
 @media (min-width: 768px) { .blob { filter: blur(200px); } }
 
+
+/* ---------- spotlight card (pointer-following glow, set from JS) ---------- */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(123 167 207 / 0.28), transparent 70%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+.spot:hover::before {
+  opacity: 1;
+}
 
 /* focus */
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }

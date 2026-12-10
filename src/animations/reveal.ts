@@ -1,6 +1,6 @@
-/** Scroll-triggered reveals: adds `.in` to .rw (words) / .rblock (blocks) / heading icons when they enter view. */
+/** Scroll-triggered reveals: adds `.in` to .rw (words), .rblock (blocks) and .mask (heading lines) when they enter view. */
 export function initReveal() {
-  const targets = document.querySelectorAll<HTMLElement>(".rw, .rblock, .icon-wave, .icon-bop")
+  const targets = document.querySelectorAll<HTMLElement>(".rw, .rblock, .mask")
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {

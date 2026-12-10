@@ -1,11 +1,10 @@
 ---
 import SectionHeading from "./SectionHeading.astro"
-import { Hand } from "@lucide/astro"
 import Words from "./Words.astro"
 const p = "my-6 text-lg sm:my-8 sm:text-2xl xl:my-14 xl:text-4xl"
 ---
 <section id="about" class="scroll-mt-24 px-10 pt-8 sm:px-20 xl:scroll-mt-36 2xl:px-32">
-  <SectionHeading title="About Me" iconClass="icon-wave"><Hand size="1em" /></SectionHeading>
+  <SectionHeading title="About Me" />
   <p class={p}><Words text="Hi, I'm Ritesh. I'm a software engineer at Visa." start={400} /></p>
   <p class={p}><Words text="I studied Computer Science at BITS Pilani, Goa Campus." start={800} /></p>
   <p class={p}><Words text="I like data systems, distributed computing and artificial intelligence, and how they fit together at scale." start={1200} /></p>

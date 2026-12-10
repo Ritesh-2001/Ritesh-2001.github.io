@@ -2,12 +2,12 @@
 import SectionHeading from "./SectionHeading.astro"
 import Words from "./Words.astro"
 import BrandIcon from "./BrandIcon.astro"
-import { Mail, Send } from "@lucide/astro"
+import { Mail } from "@lucide/astro"
 import { site } from "../data/site"
 const p = "my-2 text-sm sm:my-4 sm:text-base xl:my-8 xl:text-xl"
 ---
 <section id="contact" class="my-24 scroll-mt-24 px-10 pb-16 sm:px-20 lg:my-36 xl:scroll-mt-36 2xl:px-32">
-  <SectionHeading title="Contact" iconClass="icon-swoosh"><Send size="1em" /></SectionHeading>
+  <SectionHeading title="Contact" />
   <p class={p}><Words text="Got a question, an idea, or just want to say hi?" start={250} /></p>
   <p class={p}>
     <Words text="Reach me at" start={750} />

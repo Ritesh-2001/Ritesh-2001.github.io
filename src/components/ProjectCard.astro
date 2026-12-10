@@ -5,7 +5,7 @@ interface Props { project: Project; index: number }
 const { project: p, index } = Astro.props
 ---
 <a href={p.link} target="_blank" rel="noreferrer noopener" draggable="false" title={p.title}
-  class="rblock group flex w-full flex-col items-center rounded-2xl bg-white text-black transition hover:z-10 hover:scale-105 motion-reduce:hover:scale-100 sm:flex-row sm:items-stretch"
+  class="rblock spot group flex w-full flex-col items-center rounded-2xl bg-white text-black transition sm:flex-row sm:items-stretch"
   style={`--d:${index * 50}ms`}>
   <div class="flex w-full flex-col items-center p-5 pb-0 sm:flex-row sm:pr-0 sm:pb-5">
     {p.image

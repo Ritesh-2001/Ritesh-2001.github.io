@@ -23,10 +23,13 @@ import Contact from "../components/Contact.astro"
   <script>
     import { initReveal } from "../animations/reveal"
     import { playHeroIntro, initBackgroundDim } from "../animations/transitions"
+    import { initScrollSpy, initSpotlight } from "../animations/interactions"
     import { getBackground, type ThemeName } from "../graphics/engine"
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
     initReveal()
+    initScrollSpy()
+    initSpotlight()
     if (!reduced) {
       initBackgroundDim()
       playHeroIntro()

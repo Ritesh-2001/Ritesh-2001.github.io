@@ -1,10 +1,10 @@
 ---
-interface Props { title: string; iconClass?: string; class?: string }
-const { title, iconClass = "", class: cls = "" } = Astro.props
+interface Props { title: string; class?: string }
+const { title, class: cls = "" } = Astro.props
 ---
-<h2 class:list={["group mb-4 flex w-fit items-center gap-3 text-4xl font-medium sm:mb-6 sm:text-5xl xl:mb-10 xl:text-7xl", cls]}>
-  <span class="rw inline-block">{title}</span>
-  <span class="rw inline-block" style="--d:250ms" aria-hidden="true">
-    <span class:list={["inline-block text-accent", iconClass]} style="font-size:0.5em"><slot /></span>
-  </span>
+<h2 class:list={["flex w-fit items-center gap-3 text-4xl font-medium sm:text-5xl xl:text-7xl mb-4 sm:mb-6 xl:mb-10", cls]}>
+  <span class="mask"><span class="mask-inner">{title}</span></span>
+  {Astro.slots.has("default") && (
+    <span class="text-accent" style="font-size:0.5em" aria-hidden="true"><slot /></span>
+  )}
 </h2>
