@@ -40,19 +40,3 @@ export function initScrollSpy() {
   addEventListener("resize", onScroll)
   update()
 }
-
-/** Pointer-following glow for project cards. Sets --mx / --my in px relative to the card. */
-export function initSpotlight() {
-  if (matchMedia("(hover: none)").matches) return
-  document.querySelectorAll<HTMLElement>(".spot").forEach((el) => {
-    el.addEventListener(
-      "pointermove",
-      (e) => {
-        const r = el.getBoundingClientRect()
-        el.style.setProperty("--mx", `${e.clientX - r.left}px`)
-        el.style.setProperty("--my", `${e.clientY - r.top}px`)
-      },
-      { passive: true },
-    )
-  })
-}

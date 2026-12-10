@@ -180,25 +180,5 @@ body {
 
 
 
-/* ---------- spotlight card (pointer-following glow, set from JS) ---------- */
-.spot {
-  position: relative;
-  isolation: isolate;
-}
-.spot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(123 167 207 / 0.28), transparent 70%);
-  opacity: 0;
-  transition: opacity 300ms ease;
-  pointer-events: none;
-}
-.spot:hover::before {
-  opacity: 1;
-}
-
 /* focus */
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
