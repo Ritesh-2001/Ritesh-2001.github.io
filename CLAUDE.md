@@ -16,10 +16,10 @@ Personal portfolio for Ritesh Ramkumar, modelled on vivCoding.github.io (design/
 
 ## Layout
 - `src/data/`: all content (site, experience, projects)
-- `src/graphics/`: engine.ts (lazy Pixi app + theme controller), waves.ts, stars.ts (ported from reference), blob.ts (CSS blobs)
+- `src/graphics/`: engine.ts (lazy Pixi app + theme controller), waves.ts, stars.ts (ported from reference)
 - `src/animations/`: hero intro + scroll reveal
 - `src/components/`, `src/layouts/`, `src/pages/index.astro`
 
 ## Gotchas
 - Do not put a background on `body`: it hides the negative-z background layers. Only `html` has one.
-- Pixi app is destroyed (and canvas replaced) when leaving waves/stars; theme saved in localStorage `bg-theme`.
+- Pixi app is destroyed (and canvas replaced) when leaving waves/stars; theme saved in localStorage `bg-theme`. Themes: waves, stars, none.

@@ -2,8 +2,8 @@ import type * as PIXI from "pixi.js"
 import { animate } from "motion"
 import { Vector2d } from "./utils"
 
-export type ThemeName = "waves" | "stars" | "blob" | "none"
-export const THEMES: ThemeName[] = ["waves", "stars", "blob", "none"]
+export type ThemeName = "waves" | "stars" | "none"
+export const THEMES: ThemeName[] = ["waves", "stars", "none"]
 const STORAGE_KEY = "bg-theme"
 const FADE = 0.8
 
@@ -46,12 +46,6 @@ export abstract class PixiScene {
   abstract onTick(delta: number): void
 }
 
-export interface DomScene {
-  show(): void
-  hide(): void
-  destroy(): void
-}
-
 /**
  * Owns the canvas + PIXI application. The app is created lazily on first use,
  * and fully destroyed when switching to a non-Pixi theme so no GPU memory or
@@ -64,9 +58,7 @@ class BackgroundController {
   private app: PIXI.Application | null = null
   private scene: PixiScene | null = null
   private tick?: (t: PIXI.Ticker) => void
-  private blob?: DomScene
   private host = document.getElementById("pixiHost") as HTMLElement
-  private blobEl = document.getElementById("blobBg") as HTMLElement
   private onResize = () => {
     if (!this.scene || !this.app) return
     const w = this.scene.width
@@ -81,7 +73,6 @@ class BackgroundController {
     if (!this.app) return
     if (document.hidden) this.app.ticker.stop()
     else this.app.ticker.start()
-    if (this.blob) document.hidden ? this.blob.hide() : this.blob.show()
   }
 
   constructor() {
@@ -93,7 +84,7 @@ class BackgroundController {
     const saved = localStorage.getItem(STORAGE_KEY) as ThemeName | null
     if (saved && THEMES.includes(saved)) return saved
     // like the reference: random on first visit
-    return (["waves", "stars", "blob"] as const)[Math.floor(Math.random() * 3)]
+    return (["waves", "stars"] as const)[Math.floor(Math.random() * 2)]
   }
 
   async set(name: ThemeName, persist = true) {
@@ -122,10 +113,7 @@ class BackgroundController {
   }
 
   private async leave() {
-    if (this.current === "blob") {
-      await animate(this.blobEl, { opacity: 0 }, { duration: FADE }).finished
-      this.blob?.hide()
-    } else if (this.current === "waves" || this.current === "stars") {
+    if (this.current === "waves" || this.current === "stars") {
       const canvas = this.host.firstElementChild
       if (canvas) await animate(canvas, { opacity: 0 }, { duration: FADE }).finished
       this.destroyPixi()
@@ -133,11 +121,7 @@ class BackgroundController {
   }
 
   private async enter(name: ThemeName) {
-    if (name === "blob") {
-      if (!this.blob) this.blob = (await import("./blob")).createBlob(this.blobEl)
-      this.blob.show()
-      await animate(this.blobEl, { opacity: 1 }, { duration: FADE }).finished
-    } else if (name === "waves" || name === "stars") {
+    if (name === "waves" || name === "stars") {
       const ok = await this.startPixi(name)
       if (!ok) this.current = "none"
     }
