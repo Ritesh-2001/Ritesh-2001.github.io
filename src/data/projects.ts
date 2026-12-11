@@ -29,8 +29,8 @@ export const projects: Project[] = [
   },
   {
     title: "This Website",
-    description: "The site you are looking at. Astro, Tailwind, PixiJS and a bit of Motion.",
+    description: "The site you are looking at, built with Astro, Tailwind and Motion.",
     link: "https://github.com/Ritesh-2001/portfolio",
-    tech: ["Astro", "PixiJS"],
+    tech: ["Astro", "Tailwind", "Motion"],
   },
 ]

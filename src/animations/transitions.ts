@@ -68,26 +68,3 @@ export async function playHeroIntro() {
   ;[top, mid, bottom, stroke].forEach((el) => (el.style.translate = ""))
   logo.style.rotate = ""
 }
-
-/** Dim the fixed background as the hero scrolls away, so content stays readable. */
-export function initBackgroundDim() {
-  const overlay = document.getElementById("bgOverlay")
-  if (!overlay) return
-  let ticking = false
-  const update = () => {
-    ticking = false
-    const p = Math.min(1, scrollY / (innerHeight * 0.8))
-    overlay.style.opacity = String(p * 0.8)
-  }
-  addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        ticking = true
-        requestAnimationFrame(update)
-      }
-    },
-    { passive: true },
-  )
-  update()
-}

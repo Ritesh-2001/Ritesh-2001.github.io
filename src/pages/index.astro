@@ -1,8 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
-import Background from "../components/Background.astro"
 import Navbar from "../components/Navbar.astro"
-import ThemeSwitcher from "../components/ThemeSwitcher.astro"
 import Hero from "../components/Hero.astro"
 import About from "../components/About.astro"
 import Experience from "../components/Experience.astro"
@@ -10,9 +8,7 @@ import Projects from "../components/Projects.astro"
 import Contact from "../components/Contact.astro"
 ---
 <BaseLayout>
-  <Background />
   <Navbar />
-  <ThemeSwitcher />
   <main>
     <Hero />
     <About />
@@ -22,31 +18,13 @@ import Contact from "../components/Contact.astro"
   </main>
   <script>
     import { initReveal } from "../animations/reveal"
-    import { playHeroIntro, initBackgroundDim } from "../animations/transitions"
+    import { playHeroIntro } from "../animations/transitions"
     import { initScrollSpy } from "../animations/interactions"
-    import { getBackground, type ThemeName } from "../graphics/engine"
-
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
     initReveal()
     initScrollSpy()
     if (!reduced) {
-      initBackgroundDim()
       playHeroIntro()
-    }
-
-    const buttons = [...document.querySelectorAll<HTMLButtonElement>(".theme-btn")]
-    const mark = (name: string) => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === name)))
-    document.addEventListener("themechange", (e) => mark((e as CustomEvent<string>).detail))
-
-    const bg = getBackground()
-    buttons.forEach((b) => b.addEventListener("click", () => bg.set(b.dataset.theme as ThemeName)))
-
-    // Static background for reduced motion, otherwise start the saved/random theme after the intro begins.
-    if (reduced) mark("none")
-    else {
-      const first = bg.initial()
-      mark(first)
-      setTimeout(() => bg.set(first, false), 1000)
     }
   </script>
 </BaseLayout>
