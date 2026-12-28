@@ -1,36 +1,29 @@
-// TODO: replace these placeholders with your real projects.
-// `image` is optional (file in public/projects); a glyph tile is shown otherwise.
 export interface Project {
   title: string
   description: string
   link: string
-  image?: string
   tech?: string[]
 }
 
 export const projects: Project[] = [
   {
-    title: "Distributed Key-Value Store",
-    description: "Placeholder: a replicated key-value store with leader election. Replace with a real project.",
-    link: "https://github.com/Ritesh-2001/project-one",
-    tech: ["Go", "Raft"],
+    title: "TraceFault",
+    description:
+      "When can you trust a local LLM to find the step that broke an AI agent run? A benchmark of Qwen3.5 models on 73 human-annotated failures, run offline on one Mac. The best model found the exact step in 30% of them.",
+    link: "https://github.com/Ritesh-2001/tracefault",
+    tech: ["Python", "MLX"],
   },
   {
-    title: "Streaming Pipeline",
-    description: "Placeholder: a data pipeline processing event streams. Replace with a real project.",
-    link: "https://github.com/Ritesh-2001/project-two",
-    tech: ["Kafka", "Spark"],
+    title: "ClaimVariance",
+    description:
+      "When two LLM systems score close together, should an evaluator re-split the claims, re-check them, or test more questions? The study design is frozen and the main run is next.",
+    link: "https://github.com/Ritesh-2001/claimvariance",
+    tech: ["Python", "MLX"],
   },
   {
-    title: "LLM Experiment",
-    description: "Placeholder: an experiment in applying language models. Replace with a real project.",
-    link: "https://github.com/Ritesh-2001/project-three",
-    tech: ["Python", "PyTorch"],
-  },
-  {
-    title: "This Website",
-    description: "The site you are looking at, built with Astro, Tailwind and Motion.",
-    link: "https://github.com/Ritesh-2001/portfolio",
-    tech: ["Astro", "Tailwind", "Motion"],
+    title: "Portfolio",
+    description: "This website, a work in progress. Built with Astro, Tailwind and TypeScript.",
+    link: "https://github.com/Ritesh-2001/Ritesh-2001.github.io",
+    tech: ["Astro", "Tailwind", "TypeScript"],
   },
 ]

@@ -1,13 +1,12 @@
 ---
 import SectionHeading from "./SectionHeading.astro"
-import Words from "./Words.astro"
 import ProjectCard from "./ProjectCard.astro"
 import { projects } from "../data/projects"
+const command = "ls projects/"
 ---
-<section id="projects" class="my-24 scroll-mt-24 px-10 sm:px-20 lg:my-36 xl:scroll-mt-36 2xl:px-32">
-  <SectionHeading title="Projects" />
-  <h3 class="text-sm sm:text-base xl:text-xl"><Words text="Things I've built, from small experiments to bigger systems." start={250} /></h3>
-  <div class="mt-8 border-b border-white/10 xl:mt-12">
-    {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+<section id="projects" class="sec col" style={`--n:${command.length}`}>
+  <SectionHeading title="Projects" command={command} />
+  <div class="out space-y-8">
+    {projects.map((p) => <ProjectCard project={p} />)}
   </div>
 </section>

@@ -10,7 +10,8 @@ export const site = {
   github: "https://github.com/Ritesh-2001",
   linkedin: "https://www.linkedin.com/in/ritesh-ramkumar/",
   email: "you@example.com",
-  resume: "/resume.pdf",
+  /** Set to "/resume.pdf" once that file is in public/. Leave empty to hide the links. */
+  resume: "",
   /** Optional external contact form (Google Forms, Tally, ...). Leave empty to hide. */
   contactForm: "",
 }

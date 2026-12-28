@@ -1,13 +1,12 @@
 ---
 import SectionHeading from "./SectionHeading.astro"
-import Words from "./Words.astro"
 import ExperienceItem from "./ExperienceItem.astro"
 import { experience } from "../data/experience"
+const command = "ls -lt experience/"
 ---
-<section id="experience" class="my-24 scroll-mt-24 px-10 sm:px-20 lg:my-36 xl:scroll-mt-36 2xl:px-32">
-  <SectionHeading title="Experience" />
-  <h3 class="mb-8 text-sm sm:text-base xl:mb-12 xl:text-xl"><Words text="Where I've worked, most recent first" start={250} /></h3>
-  <div>
-    {experience.map((item, i) => <ExperienceItem item={item} index={i} />)}
+<section id="experience" class="sec col" style={`--n:${command.length}`}>
+  <SectionHeading title="Experience" command={command} />
+  <div class="out space-y-8">
+    {experience.map((item) => <ExperienceItem item={item} />)}
   </div>
 </section>

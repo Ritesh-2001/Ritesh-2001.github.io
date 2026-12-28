@@ -1,0 +1,50 @@
+---
+// "ANSI Shadow" block lettering, drawn as SVG so it looks identical on every device
+// (box-drawing characters depend on the visitor's fonts and often leave gaps).
+const words = [
+  [
+    "██████╗ ██╗████████╗███████╗███████╗██╗  ██╗",
+    "██╔══██╗██║╚══██╔══╝██╔════╝██╔════╝██║  ██║",
+    "██████╔╝██║   ██║   █████╗  ███████╗███████║",
+    "██╔══██╗██║   ██║   ██╔══╝  ╚════██║██╔══██║",
+    "██║  ██║██║   ██║   ███████╗███████║██║  ██║",
+    "╚═╝  ╚═╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚═╝  ╚═╝",
+  ],
+  [
+    "██████╗  █████╗ ███╗   ███╗██╗  ██╗██╗   ██╗███╗   ███╗ █████╗ ██████╗ ",
+    "██╔══██╗██╔══██╗████╗ ████║██║ ██╔╝██║   ██║████╗ ████║██╔══██╗██╔══██╗",
+    "██████╔╝███████║██╔████╔██║█████╔╝ ██║   ██║██╔████╔██║███████║██████╔╝",
+    "██╔══██╗██╔══██║██║╚██╔╝██║██╔═██╗ ██║   ██║██║╚██╔╝██║██╔══██║██╔══██╗",
+    "██║  ██║██║  ██║██║ ╚═╝ ██║██║  ██╗╚██████╔╝██║ ╚═╝ ██║██║  ██║██║  ██║",
+    "╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝",
+  ],
+]
+const W = 10, H = 20, GAP = 14
+const [a, b] = [3, 7] // the two strokes of a double line, across a cell
+const [c, d] = [8, 12] // and down it
+const lines: Record<string, string> = {
+  "═": `M0 ${c}H${W}M0 ${d}H${W}`,
+  "║": `M${a} 0V${H}M${b} 0V${H}`,
+  "╗": `M0 ${c}H${b}V${H}M0 ${d}H${a}V${H}`,
+  "╔": `M${W} ${c}H${a}V${H}M${W} ${d}H${b}V${H}`,
+  "╝": `M0 ${d}H${b}V0M0 ${c}H${a}V0`,
+  "╚": `M${W} ${d}H${a}V0M${W} ${c}H${b}V0`,
+}
+const rows = words.flatMap((word, w) =>
+  word.map((text, r) => ({
+    y: (w * word.length + r) * H + w * GAP,
+    blocks: [...text.matchAll(/█+/g)].map((m) => ({ x: m.index * W, w: m[0].length * W })),
+    strokes: [...text].flatMap((ch, i) => (lines[ch] ? [{ x: i * W, d: lines[ch] }] : [])),
+  })),
+)
+const width = Math.max(...words.flat().map((t) => t.trimEnd().length)) * W
+const height = rows.length * H + GAP
+---
+<svg class="banner block h-auto w-full" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+  {rows.map((row, i) => (
+    <g class="row" style={`--r:${i}`} transform={`translate(0 ${row.y})`}>
+      {row.strokes.map((s) => <path d={s.d} transform={`translate(${s.x} 0)`} fill="none" stroke="var(--color-accent)" stroke-width="1.2" opacity="0.55" />)}
+      {row.blocks.map((k) => <rect x={k.x} y="0" width={k.w} height={H + 1} fill="var(--color-accent)" shape-rendering="crispEdges" />)}
+    </g>
+  ))}
+</svg>

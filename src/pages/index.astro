@@ -18,13 +18,10 @@ import Contact from "../components/Contact.astro"
   </main>
   <script>
     import { initReveal } from "../animations/reveal"
-    import { playHeroIntro } from "../animations/transitions"
     import { initScrollSpy } from "../animations/interactions"
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    import { initShell } from "../animations/shell"
     initReveal()
     initScrollSpy()
-    if (!reduced) {
-      playHeroIntro()
-    }
+    initShell()
   </script>
 </BaseLayout>

@@ -19,12 +19,12 @@ export function initScrollSpy() {
     })
   }
 
-  // Active = the last section whose top has passed the 45% line of the viewport.
+  // Active = the last section whose top has passed the 25% line of the viewport.
   // Near the bottom of the page the last section is forced, since short sections can never reach the line.
   let ticking = false
   const update = () => {
     ticking = false
-    const line = scrollY + innerHeight * 0.45
+    const line = scrollY + innerHeight * 0.25
     let id = sections[0].id
     for (const s of sections) if (s.offsetTop <= line) id = s.id
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = sections[sections.length - 1].id

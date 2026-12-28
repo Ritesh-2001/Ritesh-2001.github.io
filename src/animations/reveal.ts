@@ -1,16 +1,15 @@
-/** Scroll-triggered reveals: adds `.in` to .rw (words), .rblock (blocks) and .mask (heading lines) when they enter view. */
+/** Types each section's command, then shows its output, when the command scrolls into view. */
 export function initReveal() {
-  const targets = document.querySelectorAll<HTMLElement>(".rw, .rblock, .mask")
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add("in")
-          io.unobserve(e.target)
-        }
+        if (!e.isIntersecting) continue
+        e.target.closest(".sec")?.classList.add("in")
+        io.unobserve(e.target)
       }
     },
-    { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
+    // The huge top margin also reveals sections that were jumped past.
+    { rootMargin: "1000000px 0px -10% 0px" },
   )
-  targets.forEach((t) => io.observe(t))
+  document.querySelectorAll(".cmd").forEach((el) => io.observe(el))
 }

@@ -1,18 +1,13 @@
 ---
-import { ArrowUpRight } from "@lucide/astro"
 import type { Project } from "../data/projects"
-interface Props { project: Project; index: number }
-const { project: p, index } = Astro.props
-const num = String(index + 1).padStart(2, "0")
+interface Props { project: Project }
+const { project: p } = Astro.props
+const dir = p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "/"
 ---
-<a href={p.link} target="_blank" rel="noreferrer noopener" title={p.title}
-  class="rblock group grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 border-t border-white/10 py-7 sm:grid-cols-[3.5rem_1fr_auto] sm:gap-x-8"
-  style={`--d:${index * 60}ms`}>
-  <span class="pt-1 text-xs tabular-nums text-white/40">{num}</span>
-  <div class="min-w-0">
-    <h4 class="text-lg font-medium text-white transition-colors duration-300 group-hover:text-accent sm:text-xl">{p.title}</h4>
-    <p class="mt-2 text-sm leading-relaxed text-white/70 sm:text-base">{p.description}</p>
-    {p.tech && <p class="mt-3 text-xs tracking-wide text-white/40">{p.tech.join(" / ")}</p>}
+<article>
+  <div class="flex flex-col sm:flex-row sm:justify-between sm:gap-8">
+    <h3><a class="link" href={p.link} target="_blank" rel="noreferrer noopener" aria-label={p.title}>{dir}</a></h3>
+    {p.tech && <p class="text-sm text-dim sm:text-base">{p.tech.join(", ").toLowerCase()}</p>}
   </div>
-  <ArrowUpRight size={20} class="mt-1 text-white/40 transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent" aria-hidden="true" />
-</a>
+  <p class="mt-1 max-w-[68ch]">{p.description}</p>
+</article>

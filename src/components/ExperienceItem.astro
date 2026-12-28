@@ -1,17 +1,15 @@
 ---
 import type { Experience } from "../data/experience"
-interface Props { item: Experience; index: number }
-const { item, index } = Astro.props
+interface Props { item: Experience }
+const { item } = Astro.props
 ---
-<article class="rblock flex items-start gap-4 border-b border-white/15 py-6 first:pt-0" style={`--d:${index * 80}ms`}>
-  <div class="min-w-0 flex-1">
-    <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-      <h3 class="text-lg font-medium sm:text-xl">
-        {item.role}<span class="text-white/50"> · </span>
-        {item.url ? <a href={item.url} target="_blank" rel="noreferrer noopener" class="link-u">{item.company}</a> : item.company}
-      </h3>
-      <span class="text-sm text-white/60 sm:shrink-0">{item.period}</span>
-    </div>
-    {item.summary && <p class="mt-2 text-sm leading-relaxed text-white/75 sm:text-base">{item.summary}</p>}
+<article class="grid gap-x-8 sm:grid-cols-[16ch_1fr]">
+  <p class="text-dim">{item.period}</p>
+  <div>
+    <h3>
+      {item.url ? <a href={item.url} target="_blank" rel="noreferrer noopener" class="link">{item.company}</a> : <span class="text-accent">{item.company}</span>}
+      <span class="block font-medium sm:ml-[2ch] sm:inline">{item.role}</span>
+    </h3>
+    {item.summary && <p class="mt-1 text-dim">{item.summary}</p>}
   </div>
 </article>

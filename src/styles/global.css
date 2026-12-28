@@ -2,12 +2,12 @@
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "@fontsource/ibm-plex-mono/600.css";
-@import "@fontsource/ibm-plex-mono/700.css";
 
 @theme {
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --color-bg: #14171c;
+  --color-fg: #e4e7eb;
+  --color-dim: #8b939e;
   --color-accent: #7ba7cf;
 }
 
@@ -15,170 +15,97 @@ html {
   scroll-behavior: smooth;
   background: var(--color-bg);
 }
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
 body {
-  /* no background here: html's propagates to the canvas so -z layers stay visible */
-  color: #fff;
+  color: var(--color-fg);
   font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.7;
 }
-
-/* ---------- keyframes ---------- */
-@keyframes fade-in-down {
-  from { opacity: 0; translate: 0 -100%; }
-  to { opacity: 1; translate: 0 0; }
-}
-@keyframes fade-in-left {
-  from { opacity: 0; translate: 100% 0; }
-  to { opacity: 1; translate: 0 0; }
-}
-@keyframes rise {
-  0% { opacity: 0; translate: 0 50%; }
-  50% { opacity: 1; }
-  100% { opacity: 1; translate: 0 0; }
-}
-
-
-/* ---------- navbar ---------- */
-.nav-link {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 4px;
-  transition: transform 150ms;
-}
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  border-radius: 4px;
+::selection {
   background: var(--color-accent);
-  transform: scaleX(0);
-  transition: transform 400ms cubic-bezier(0.86, 0, 0.07, 1);
+  color: var(--color-bg);
 }
-.nav-link.is-active::after {
-  transform: scaleX(1);
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* one shared column, so every line starts at the same left edge */
+.col {
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+.sec {
+  padding-top: 7rem;
+}
+
+/* ---------- links ---------- */
+.link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: rgb(123 167 207 / 0.35);
+  text-underline-offset: 0.3em;
+}
+.link:hover {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  text-decoration-color: transparent;
+}
+.nav-link {
+  color: var(--color-dim);
 }
 .nav-link:hover,
-.nav-link:focus-visible {
-  transform: scale(1.25);
-}
-.anim .nav-link {
-  opacity: 0;
-  animation: fade-in-down 500ms ease forwards;
-  animation-delay: calc(1.5s + var(--i) * 0.1s);
-}
-
-/* ---------- scroll reveal (only hidden when JS runs and motion is allowed) ---------- */
-.anim .rw {
-  opacity: 0;
-}
-.anim .rw.in {
-  animation: rise 300ms cubic-bezier(0.86, 0, 0.07, 1) forwards;
-  animation-delay: var(--d, 0ms);
-}
-.anim .rblock {
-  opacity: 0;
-  translate: 0 16px;
-  transition: opacity 500ms ease, translate 500ms ease;
-  transition-delay: var(--d, 0ms);
-}
-.anim .rblock.in {
-  opacity: 1;
-  translate: 0 0;
-}
-
-/* ---------- line-mask heading reveal ---------- */
-.mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-}
-.mask-inner {
-  display: inline-block;
-}
-.anim .mask-inner {
-  transform: translateY(110%);
-  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.anim .mask.in .mask-inner {
-  transform: none;
-}
-
-/* ---------- animated underline link ---------- */
-.link-u {
-  position: relative;
-  font-weight: 600;
+.nav-link.is-active {
   color: var(--color-accent);
-  transition: opacity 150ms;
-}
-.link-u::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  height: 2px;
-  width: 100%;
-  border-radius: 4px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 500ms cubic-bezier(0.86, 0, 0.07, 1);
-}
-.link-u:hover,
-.link-u:focus-visible {
-  opacity: 0.6;
-}
-.link-u:hover::after,
-.link-u:focus-visible::after {
-  transform: scaleX(1);
 }
 
-/* ---------- hero ---------- */
-#logo { transition: rotate 250ms ease; }
-#logo .layer { transition: translate 250ms cubic-bezier(0.34, 1.56, 0.64, 1); }
-#logoBottom { translate: -5px 5px; }
-#logoMiddle { translate: -2px 3px; }
-#logoTop, #logoStroke { translate: 2px -3px; }
-#logo:hover { cursor: pointer; rotate: -6deg; }
-#logo:hover #logoBottom { translate: -11px 11px; }
-#logo:hover #logoMiddle { translate: -5px 6px; }
-#logo:hover #logoTop, #logo:hover #logoStroke { translate: 6px -7px; }
-/* before the intro finishes, layers start stacked */
-.anim:not(.hero-done) #logo .layer, .anim:not(.hero-done) #logoStroke { translate: 0 0; }
-.anim #logo { visibility: hidden; position: relative; left: 50%; translate: -50% 0; }
-.anim #heroSep { transform: scaleY(0); }
-.anim #heroText, .anim #heroDesc { opacity: 0; }
+/* ---------- command line ---------- */
+.cmd {
+  display: flex;
+  gap: 1ch;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.cmd-text {
+  overflow: hidden;
+  white-space: pre;
+}
+/* the blinking text cursor already shows focus here */
+#shellIn:focus-visible {
+  outline: none;
+}
 
-.hero-link svg { transition: transform 150ms, opacity 150ms; }
-.hero-link:hover svg, .hero-link:focus-visible svg { transform: scale(1.25); opacity: 0.7; }
-.tip {
-  pointer-events: none;
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  margin-top: 0.75rem;
-  width: 6rem;
-  translate: -50% 0;
-  border-radius: 0.25rem;
-  background: rgb(51 65 85 / 0.9);
-  padding: 0.5rem;
-  text-align: center;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+/* The .anim class is only set when JS runs and motion is allowed.
+   --n is the command length; output appears once the command has been typed. */
+.anim .cmd-text {
+  width: 0;
+}
+.anim .in .cmd-text {
+  width: calc(var(--n) * 1ch);
+  transition: width calc(var(--n) * 38ms) steps(var(--n));
+}
+.anim .out {
   opacity: 0;
-  transition: opacity 150ms;
 }
-.hero-link:hover .tip, .hero-link:focus-visible .tip { opacity: 1; }
+.anim .in .out {
+  opacity: 1;
+  transition: opacity 1ms linear calc(var(--n) * 38ms + 120ms);
+}
 
+/* ---------- banner: prints one row at a time ---------- */
+.anim .banner .row {
+  opacity: 0;
+}
+.anim .in .banner .row {
+  opacity: 1;
+  transition: opacity 1ms linear calc(var(--n) * 38ms + 120ms + var(--r) * 45ms);
+}
+.anim .in .out.after-banner {
+  transition-delay: calc(var(--n) * 38ms + 780ms);
+}
 
-
-/* focus */
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
