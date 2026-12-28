@@ -7,7 +7,7 @@ Personal portfolio for Ritesh Ramkumar, styled as a clean Linux terminal: one co
 - Next: fill TODOs in `src/data/*` (email, dates), add `public/resume.pdf` and set `resume` in `src/data/site.ts` (links are hidden while it is empty), set `site` in `astro.config.mjs`, add OG image.
 
 ## Stack
-- Astro 7, TypeScript 6 (astro check does not support TS 7), Tailwind v4 (`@tailwindcss/vite`), Motion, @lucide/astro, pnpm (installed under fnm's Node).
+- Astro 7, TypeScript 6 (astro check does not support TS 7), Tailwind v4 (`@tailwindcss/vite`), pnpm (installed under fnm's Node).
 - Hosting: GitHub Pages via `.github/workflows/deploy.yml`.
 
 ## Commands

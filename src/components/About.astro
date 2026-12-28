@@ -2,9 +2,9 @@
 import SectionHeading from "./SectionHeading.astro"
 const command = "cat about.md"
 ---
-<section id="about" class="sec col" style={`--n:${command.length}`}>
+<section id="about" class="sec col run" style={`--n:${command.length}`}>
   <SectionHeading title="About" command={command} />
-  <div class="out max-w-[68ch] space-y-5">
+  <div class="out files">
     <p>Hi, I'm Ritesh. I'm a software engineer at Visa. I studied Computer Science at BITS Pilani, Goa Campus.</p>
     <p>I like data systems, distributed computing and artificial intelligence, and how they fit together at scale.</p>
     <p>Lately I'm digging into how large systems stay fast and correct, and where AI can help. Take a look at <a href="#projects" class="link">what I've built</a>.</p>

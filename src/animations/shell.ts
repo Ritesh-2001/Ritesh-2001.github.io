@@ -25,10 +25,18 @@ export function initShell() {
     const args = words.slice(1).filter((w) => !w.startsWith("-"))
     const target = (nav ? (args[0] ?? "") : verb).replace(/\/$|\.(md|txt|pdf)$/g, "")
 
+    const arg = args[0] ?? ""
+
     if (verb === "help") return HELP
     if (verb === "whoami") return "ritesh"
-    if (verb === "sudo") return "nice try"
-    if (verb === "ls" && !target) return SECTIONS.map((s) => s + "/").join("  ")
+    if (verb === "pwd") return "/home/ritesh"
+    if (verb === "sudo") return "ritesh is not in the sudoers file."
+    if (verb === "ls") {
+      if (!target || target === "~" || target === ".") return "about.md  contact.txt  experience  projects"
+      if (target === "experience" || target === "projects") return shell.dataset[target] ?? ""
+      if (SECTIONS.includes(target)) return arg
+      return `ls: cannot access '${arg}': No such file or directory`
+    }
     if ((verb === "cd" && !target) || target === "~") {
       scrollTo({ top: 0 })
       return ""
@@ -41,12 +49,13 @@ export function initShell() {
       location.href = `mailto:${shell.dataset.email}`
       return ""
     }
-    if (target === "resume" && !shell.dataset.resume) return "resume: not uploaded yet"
-    if (target === "github" || target === "linkedin" || target === "resume") {
+    if (target === "github" || target === "linkedin" || (target === "resume" && shell.dataset.resume)) {
       open(shell.dataset[target], "_blank", "noopener")
-      return `opening ${target}`
+      return ""
     }
-    return nav ? `${verb}: ${args[0] ?? ""}: no such file or directory` : `${verb}: command not found (try help)`
+    if (verb === "cd") return `bash: cd: ${arg}: No such file or directory`
+    if (nav || target === "resume") return `${nav ? verb : "open"}: ${arg || "resume.pdf"}: No such file or directory`
+    return `bash: ${verb}: command not found`
   }
 
   const print = (text: string, dim = false) => {

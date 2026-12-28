@@ -1,15 +1,16 @@
 ---
+import SectionHeading from "./SectionHeading.astro"
 import Banner from "./Banner.astro"
 import { site } from "../data/site"
 const command = "whoami"
 ---
-<section id="intro" class="sec col flex min-h-svh flex-col justify-center pb-24" style={`--n:${command.length}`}>
-  <p class="cmd mb-8" aria-hidden="true"><span class="text-accent">$</span><span class="cmd-text">{command}</span></p>
+<section id="intro" class="sec col run" style={`--n:${command.length}`}>
+  <SectionHeading command={command} />
   <h1><span class="sr-only">{site.name}</span><Banner /></h1>
   <div class="out after-banner mt-10">
-    <p class="text-lg">{site.subtitle}</p>
-    <p class="mt-1 text-dim">Data systems, distributed computing and AI.</p>
-    <p class="mt-8 flex flex-wrap gap-x-8 gap-y-2">
+    <p>{site.subtitle}</p>
+    <p class="text-dim">Data systems, distributed computing and AI.</p>
+    <p class="mt-[1lh] flex flex-wrap gap-x-[4ch]">
       <a class="link" href={site.github} target="_blank" rel="noreferrer noopener">github</a>
       <a class="link" href={site.linkedin} target="_blank" rel="noreferrer noopener">linkedin</a>
       {site.resume && <a class="link" href={site.resume} target="_blank" rel="noreferrer noopener">resume.pdf</a>}

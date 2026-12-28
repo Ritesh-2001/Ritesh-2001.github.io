@@ -5,6 +5,9 @@ export interface Project {
   tech?: string[]
 }
 
+/** "TraceFault" -> "tracefault.md" */
+export const fileName = (p: Project) => p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".md"
+
 export const projects: Project[] = [
   {
     title: "TraceFault",

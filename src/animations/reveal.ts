@@ -1,10 +1,10 @@
-/** Types each section's command, then shows its output, when the command scrolls into view. */
+/** Types each command, then shows its output, when the command scrolls into view. */
 export function initReveal() {
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue
-        e.target.closest(".sec")?.classList.add("in")
+        e.target.closest(".run")?.classList.add("in")
         io.unobserve(e.target)
       }
     },

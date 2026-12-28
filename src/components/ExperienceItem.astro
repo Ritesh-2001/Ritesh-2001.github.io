@@ -3,13 +3,11 @@ import type { Experience } from "../data/experience"
 interface Props { item: Experience }
 const { item } = Astro.props
 ---
-<article class="grid gap-x-8 sm:grid-cols-[16ch_1fr]">
-  <p class="text-dim">{item.period}</p>
-  <div>
-    <h3>
-      {item.url ? <a href={item.url} target="_blank" rel="noreferrer noopener" class="link">{item.company}</a> : <span class="text-accent">{item.company}</span>}
-      <span class="block font-medium sm:ml-[2ch] sm:inline">{item.role}</span>
-    </h3>
-    {item.summary && <p class="mt-1 text-dim">{item.summary}</p>}
+<article>
+  <p class="text-dim" aria-hidden="true">==&gt; experience/{item.file}.md &lt;==</p>
+  <div class="flex flex-col sm:flex-row sm:justify-between sm:gap-8">
+    <h3 class="font-semibold">{item.role} @ {item.url ? <a href={item.url} target="_blank" rel="noreferrer noopener" class="link">{item.company}</a> : item.company}</h3>
+    <p class="shrink-0">{item.period}</p>
   </div>
+  {item.summary && <p>{item.summary}</p>}
 </article>

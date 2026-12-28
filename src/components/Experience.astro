@@ -2,11 +2,11 @@
 import SectionHeading from "./SectionHeading.astro"
 import ExperienceItem from "./ExperienceItem.astro"
 import { experience } from "../data/experience"
-const command = "ls -lt experience/"
+const command = "head experience/*"
 ---
-<section id="experience" class="sec col" style={`--n:${command.length}`}>
+<section id="experience" class="sec col run" style={`--n:${command.length}`}>
   <SectionHeading title="Experience" command={command} />
-  <div class="out space-y-8">
+  <div class="out files">
     {experience.map((item) => <ExperienceItem item={item} />)}
   </div>
 </section>

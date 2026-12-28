@@ -1,5 +1,7 @@
 ---
 import SectionHeading from "./SectionHeading.astro"
+import { experience } from "../data/experience"
+import { projects, fileName } from "../data/projects"
 import { site } from "../data/site"
 const command = "cat contact.txt"
 const rows = [
@@ -9,21 +11,21 @@ const rows = [
   ...(site.contactForm ? [["form", site.contactForm, "send a message"]] : []),
 ]
 ---
-<section id="contact" class="sec col pb-32" style={`--n:${command.length}`}>
+<section id="contact" class="sec col run" style={`--n:${command.length}`}>
   <SectionHeading title="Contact" command={command} />
   <div class="out">
     <p>Got a question, an idea, or just want to say hi?</p>
-    <dl class="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+    <dl class="mt-[1lh] grid grid-cols-[auto_1fr] gap-x-[2ch]">
       {rows.map(([k, href, text]) => (
-        <dt class="text-dim">{k}</dt>
+        <dt>{k}:</dt>
         <dd class="min-w-0 break-words"><a class="link" href={href}>{text}</a></dd>
       ))}
     </dl>
 
     <!-- optional shell: everything it does is also a normal link on the page -->
-    <div id="shell" class="mt-16" data-github={site.github} data-linkedin={site.linkedin} data-resume={site.resume} data-email={site.email}>
+    <div id="shell" class="mt-[1lh]" data-experience={experience.map((e) => e.file + ".md").join("  ")} data-projects={projects.map(fileName).join("  ")} data-github={site.github} data-linkedin={site.linkedin} data-resume={site.resume} data-email={site.email}>
       <div id="shellOut" class="whitespace-pre-wrap" role="log"></div>
-      <form id="shellForm" class="flex gap-[1ch] text-lg">
+      <form id="shellForm" class="flex gap-[1ch] font-medium">
         <label for="shellIn" class="text-accent"><span aria-hidden="true">$</span><span class="sr-only">Terminal command</span></label>
         <input id="shellIn" class="min-w-0 flex-1 bg-transparent caret-accent outline-none placeholder:text-dim" placeholder="type help" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
       </form>

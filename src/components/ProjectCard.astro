@@ -1,13 +1,13 @@
 ---
-import type { Project } from "../data/projects"
+import { fileName, type Project } from "../data/projects"
 interface Props { project: Project }
 const { project: p } = Astro.props
-const dir = p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "/"
 ---
 <article>
+  <h3 class="text-dim"><span class="sr-only">{p.title}</span><span aria-hidden="true">==&gt; projects/<span class="font-semibold text-fg">{fileName(p)}</span> &lt;==</span></h3>
+  <p>{p.description}</p>
   <div class="flex flex-col sm:flex-row sm:justify-between sm:gap-8">
-    <h3><a class="link" href={p.link} target="_blank" rel="noreferrer noopener" aria-label={p.title}>{dir}</a></h3>
-    {p.tech && <p class="text-sm text-dim sm:text-base">{p.tech.join(", ").toLowerCase()}</p>}
+    <p class="min-w-0 break-words"><a class="link" href={p.link} target="_blank" rel="noreferrer noopener">{p.link.replace("https://", "")}</a></p>
+    {p.tech && <p class="shrink-0 text-dim">{p.tech.join(", ").toLowerCase()}</p>}
   </div>
-  <p class="mt-1 max-w-[68ch]">{p.description}</p>
 </article>

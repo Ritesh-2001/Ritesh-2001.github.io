@@ -1,10 +1,12 @@
 ---
-// A section heading that reads as a shell command. Screen readers and search engines get `title`.
-interface Props { title: string; command: string }
+// A shell command. With `title` it is the section's heading, and screen
+// readers and search engines get `title` instead of the command.
+interface Props { command: string; title?: string }
 const { title, command } = Astro.props
+const Tag = title ? "h2" : "p"
 ---
-<h2 class="cmd mb-8">
-  <span class="sr-only">{title}</span>
+<Tag class="cmd" aria-hidden={title ? undefined : "true"}>
+  {title && <span class="sr-only">{title}</span>}
   <span class="text-accent" aria-hidden="true">$</span>
   <span class="cmd-text" aria-hidden="true">{command}</span>
-</h2>
+</Tag>
