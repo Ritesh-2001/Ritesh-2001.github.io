@@ -19,7 +19,7 @@ export const projects: Project[] = [
   {
     title: "ClaimVariance",
     description:
-      "When two LLM systems score close together, should an evaluator re-split the claims, re-check them, or test more questions? The study design is frozen and the main run is next.",
+      "When an LLM fact-checks answers, which step is worth repeating? Re-splitting claims left 10% less noise than re-checking at equal token cost, but 76% of the error in comparing systems was consistent, so repeats can't fix it.",
     link: "https://github.com/Ritesh-2001/claimvariance",
     tech: ["Python", "MLX"],
   },
