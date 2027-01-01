@@ -37,6 +37,11 @@ body {
   margin-inline: auto;
   padding-inline: 1.5rem;
 }
+/* narrower, so every partition is within reach of a ramp */
+.play {
+  max-width: 48rem;
+}
+
 /* one section per screen; taller ones (phones) simply grow */
 .sec {
   display: flex;
@@ -92,8 +97,9 @@ body {
   overflow: hidden;
   white-space: pre;
 }
-/* the blinking text cursor already shows focus here */
-#shellIn:focus-visible {
+/* the prompt has a text cursor, and the game board is the whole page */
+#shellIn:focus-visible,
+#board:focus-visible {
   outline: none;
 }
 

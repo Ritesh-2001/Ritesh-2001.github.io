@@ -4,6 +4,8 @@ const HELP = `go to a section:
   about, experience, projects, contact
 open a link:
   github, linkedin, email, resume
+play a small physics game:
+  play
 clear this output:
   clear`
 
@@ -28,11 +30,15 @@ export function initShell() {
     const arg = args[0] ?? ""
 
     if (verb === "help") return HELP
+    if (verb === "play" || verb === "./partition") {
+      location.href = "/play/"
+      return ""
+    }
     if (verb === "whoami") return "ritesh"
     if (verb === "pwd") return "/home/ritesh"
     if (verb === "sudo") return "ritesh is not in the sudoers file."
     if (verb === "ls") {
-      if (!target || target === "~" || target === ".") return "about.md  contact.txt  experience  projects"
+      if (!target || target === "~" || target === ".") return "about.md  contact.txt  experience  partition  projects"
       if (target === "experience" || target === "projects") return shell.dataset[target] ?? ""
       if (SECTIONS.includes(target)) return arg
       return `ls: cannot access '${arg}': No such file or directory`

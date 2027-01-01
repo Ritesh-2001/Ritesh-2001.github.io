@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { site } from "../data/site"
+---
+<BaseLayout title={`partition | ${site.name}`} description="A small physics game about routing records to the right partition.">
+  <main class="col play flex h-svh min-h-[30rem] flex-col py-4">
+    <div class="flex items-baseline justify-between gap-4">
+      <h1 class="text-[1.2em] font-semibold"><span class="text-accent" aria-hidden="true">$ ./</span>partition</h1>
+      <a class="link" href="/">cd ~</a>
+    </div>
+    <p class="mt-1 flex gap-x-[3ch] text-dim">
+      <span>score <b id="score" class="font-semibold text-fg">0</b></span>
+      <span>streak <b id="streak" class="font-semibold text-fg">0</b></span>
+      <span>best <b id="best" class="font-semibold text-fg">0</b></span>
+    </p>
+    <p id="status" class="min-h-[1lh] text-sm text-accent sm:text-base" role="status"></p>
+
+    <div class="relative min-h-0 flex-1">
+      <canvas id="board" tabindex="-1" class="absolute inset-0 size-full touch-none object-contain outline-none select-none" aria-label="Game board: records fall from the top toward partitions p0, p1 and p2"></canvas>
+      <div id="panel" class="absolute inset-x-0 top-[12%] mx-auto w-fit max-w-full bg-bg px-4 py-2">
+        <div id="rules">
+          <p>Get each record into the partition on its label.</p>
+          <ul class="mt-[0.5lh] text-dim">
+            <li>- drag to draw a ramp, or use the ← → keys</li>
+            <li>- a wrong record gets stuck; 5 in one partition ends the game</li>
+            <li>- 5 right in a row clears a stuck one</li>
+          </ul>
+        </div>
+        <p id="result" role="status" hidden></p>
+        <button id="start" type="button" class="mt-[1lh] cursor-pointer bg-accent px-[2ch] py-1 font-semibold text-bg hover:bg-fg">start</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    import "../game/main"
+  </script>
+</BaseLayout>
