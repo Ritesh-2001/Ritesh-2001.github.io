@@ -17,7 +17,7 @@ Personal portfolio for Ritesh Ramkumar, styled as a clean Linux terminal: one co
 ## Layout
 - `src/data/`: all content (site, experience, projects)
 - `src/animations/`: typed commands on scroll (`reveal.ts`), nav highlight (`interactions.ts`), working prompt (`shell.ts`)
-- `src/game/`, `src/pages/play.astro`: the `/play` game. `partition.ts` is rules and drawing (matter-js), `main.ts` is input and score
+- `src/game/`, `src/pages/play.astro`: the `/play` game. `exactly-once.ts` is rules and drawing, `main.ts` is input and score
 - `src/components/`, `src/layouts/`, `src/pages/index.astro`
 
 ## Gotchas

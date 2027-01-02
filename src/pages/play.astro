@@ -2,34 +2,40 @@
 import BaseLayout from "../layouts/BaseLayout.astro"
 import { site } from "../data/site"
 ---
-<BaseLayout title={`partition | ${site.name}`} description="A small physics game about routing records to the right partition.">
+<BaseLayout title={`exactly-once | ${site.name}`} description="A small arcade game about exactly-once stream processing.">
   <main class="col play flex h-svh min-h-[30rem] flex-col py-4">
     <div class="flex items-baseline justify-between gap-4">
-      <h1 class="text-[1.2em] font-semibold"><span class="text-accent" aria-hidden="true">$ ./</span>partition</h1>
-      <a class="link" href="/">cd ~</a>
+      <h1 class="text-[1.2em] font-semibold"><span class="text-accent" aria-hidden="true">$ ./</span>exactly-once</h1>
+      <span class="flex gap-[2ch]">
+        <button id="pause" type="button" class="link cursor-pointer disabled:invisible" disabled>pause</button>
+        <a class="link" href="/">cd ~</a>
+      </span>
     </div>
-    <p class="mt-1 flex gap-x-[3ch] text-dim">
+    <p class="mt-1 flex justify-between text-dim sm:justify-start sm:gap-x-[3ch]">
       <span>score <b id="score" class="font-semibold text-fg">0</b></span>
-      <span>streak <b id="streak" class="font-semibold text-fg">0</b></span>
+      <span><span class="sr-only">combo </span><b id="combo" class="font-semibold text-fg">x1</b></span>
+      <span>lives <b id="lives" class="font-semibold text-fg">3</b></span>
       <span>best <b id="best" class="font-semibold text-fg">0</b></span>
     </p>
-    <p id="status" class="min-h-[1lh] text-sm text-accent sm:text-base" role="status"></p>
 
-    <div class="relative min-h-0 flex-1">
-      <canvas id="board" tabindex="-1" class="absolute inset-0 size-full touch-none object-contain outline-none select-none" aria-label="Game board: records fall from the top toward partitions p0, p1 and p2"></canvas>
-      <div id="panel" class="absolute inset-x-0 top-[12%] mx-auto w-fit max-w-full bg-bg px-4 py-2">
+    <div class="relative mt-3 min-h-0 flex-1 border border-dim/40">
+      <canvas id="board" tabindex="-1" class="absolute inset-0 size-full touch-none object-contain outline-none select-none" aria-label="Game board: payments fall toward the consumer at the bottom"></canvas>
+      <div id="panel" class="absolute inset-x-0 top-[10%] mx-auto w-fit max-w-full bg-bg px-4 py-2">
         <div id="rules">
-          <p>Get each record into the partition on its label.</p>
+          <p>A stream of payments is coming in, and some arrive twice. Process each one exactly once.</p>
           <ul class="mt-[0.5lh] text-dim">
-            <li>- drag to draw a ramp, or use the ← → keys</li>
-            <li>- a wrong record gets stuck; 5 in one partition ends the game</li>
-            <li>- 5 right in a row clears a stuck one</li>
+            <li>- catch new IDs, dodge ones already committed</li>
+            <li>- charging twice or losing a payment costs a life</li>
+            <li>- <span class="text-fg">key</span> makes repeats safe, <span class="text-fg">+node</span> scales you out, <span class="text-fg">ckpt</span> restores a life</li>
+            <li>- move with your mouse, finger or ← → keys</li>
           </ul>
         </div>
         <p id="result" role="status" hidden></p>
+        <p id="lesson" class="mt-[0.5lh] text-dim" hidden>Kafka and Flink face this too. They use transactions, checkpoints and idempotent writes to avoid double counting.</p>
         <button id="start" type="button" class="mt-[1lh] cursor-pointer bg-accent px-[2ch] py-1 font-semibold text-bg hover:bg-fg">start</button>
       </div>
     </div>
+    <p class="mt-3 whitespace-nowrap text-dim">committed: <b id="ledger" class="font-semibold text-fg">empty</b></p>
   </main>
   <script>
     import "../game/main"

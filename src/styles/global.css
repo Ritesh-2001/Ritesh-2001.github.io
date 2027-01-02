@@ -37,7 +37,7 @@ body {
   margin-inline: auto;
   padding-inline: 1.5rem;
 }
-/* narrower, so every partition is within reach of a ramp */
+/* narrower, so the whole board is within reach */
 .play {
   max-width: 48rem;
 }
